@@ -378,10 +378,9 @@ footer{background:var(--blue-deep);color:#fff;padding:70px 0 40px}
 .ct-grid .coach .cv{margin-top:14px;padding-left:12px;border-left:1.5px solid var(--ink);gap:4px;font-size:13px;color:var(--ink)}
 .ct-grid .coach .cv li::before{display:none}
 .ct-grid .coach details .cv{border-left-color:var(--line);color:var(--ink-2)}
-/* 사진 준비 전 플레이스홀더 — 중앙 실루엣 (<div class="photo empty">) · 사진이 들어오면 .empty 를 빼고 <img> 를 넣습니다 */
+/* 사진 준비 전 플레이스홀더 — 가운데 '사진 준비 중' 글자만 (<div class="photo empty"></div>) · 사진이 들어오면 .empty 를 빼고 <img> 를 넣습니다 */
 .ct-grid .coach .photo.empty{display:flex;align-items:center;justify-content:center;position:relative}
-.ct-grid .coach .photo.empty svg{width:36%;height:auto;fill:none;stroke:rgba(255,255,255,.3);stroke-width:1.4;stroke-linecap:round}
-.ct-grid .coach .photo.empty::after{content:"사진 준비 중";position:absolute;left:0;right:0;bottom:16px;text-align:center;font:600 11px var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.35)}
+.ct-grid .coach .photo.empty::after{content:"사진 준비 중";text-align:center;font:600 11px var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.35)}
 @media (max-width:1020px){.ct-grid{grid-template-columns:1fr 1fr;gap:44px 18px}.ct-title{grid-column:1 / -1}}
 @media (max-width:640px){.ct-grid{gap:34px 12px}.ct-grid .coach .photo{aspect-ratio:5/7}.ct-grid .coach .kr{font-size:15px}.ct-grid .coach .cv,.ct-grid .coach details{font-size:12px}.ct-grid .coach .sns{flex-direction:column;gap:6px;font-size:11.5px}}
 
