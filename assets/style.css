@@ -117,13 +117,20 @@ a{color:inherit;text-decoration:none}
    로고 폭 = 아래 셋 중 가장 큰 것(최대 200px): 38vw - 124px(낮은 창 — 사진이 작음) · min(39vw - 87px, 110vh - 686px)(높이 765 이상 — 사진이 커지며 사람이 위로) · 89vh - 687px(키 큰 태블릿).
    예) 641×700 120px · 641×860 163px · 700×860 186px · 760×860부터 200px · 아이패드 세로 200px — 창 크기 2,400여 가지에서 사람과 11px 넘게 떨어짐 */
 @media (max-width:950px),(max-aspect-ratio:129/100){.page-hero .hero-endline{--w:min(clamp(200px,16vw,340px),max(38vw - 124px,min(39vw - 87px,110vh - 686px),89vh - 687px))}}
-/* 휴대폰: 로고 160px · 문구 7px(문구 폭이 로고와 비슷) · 로고와 문구 사이 5px · 줄 간격 촘촘히(1.1).
-   아래 여백 11px("화면 줄였을 때도 하단에 여백" — 전엔 7px). 더 띄우면 로고가 '배드민턴, 제대로 배우면 달라집니다.' 글자에 붙고,
-   그 글자를 올리면 사파리 폰(머리 사진 높이 420px)에서 글자 윗부분이 흰 운동화 밑창에 걸림 — 그래서 글자 자리는 그대로 */
+/* 휴대폰(640px 이하): "작은 화면에서는 조금 더 위로 올려 주고 여기서도 로고랑 글자 사이즈 조금만 키워 줘" — 로고와 문구 사이 5px · 줄 간격 1.
+   - 폰(가로 470 이하): 로고 164px · 문구 7.5px · 아래 12px(전 160 · 7 · 11). 바로 위가 '배드민턴, 제대로 배우면 달라집니다.' 글자(아래에서 43~58px)라 더는 못 올림 —
+     그 글자를 올리면 사파리 폰(머리 사진 높이 420px)에서 흰 운동화 밑창에 걸림
+   - 그보다 넓은 창(창을 줄인 PC · 태블릿 나눠 보기): 글자 오른쪽이 비어서 로고 180px · 문구 8.5px · 아래 20px 까지 키우고 올림(예: 568×950).
+     낮은 창은 신발 · 라켓 손잡이에 닿지 않을 만큼만(640×700 은 174 · 8.1 · 17) — 창 크기 4,000여 가지에서 사람과 10px 넘게 떨어짐.
+     식 = clamp(폰 값, min(폭 따라 · 폭과 높이 따라 · 높이 따라), 넓은 창 값) — svh 못 읽는 옛 브라우저는 폰 값 그대로 */
 @media (max-width:640px){
-  .page-hero .hero-endline{--x:16px;--y:11px;--w:160px;--fs:7px}
-  .page-hero .he-cap{margin-top:5px;line-height:1.1}
+  .page-hero .hero-endline{--x:16px;--y:12px;--w:164px;--fs:7.5px}
+  .page-hero .he-cap{margin-top:5px;line-height:1}
 }
+@supports (height:1svh){@media (max-width:640px){.page-hero .hero-endline{
+  --y:clamp(12px,min(26.67vw - 113.3px,11.2vw + 2.8svh - 61.5px,max(17px,6svh - 25px)),20px);
+  --fs:clamp(7.5px,min(3.333vw - 8.167px,1.4vw + .35svh - 1.69px,max(8.13px,.75svh + 2.88px)),8.5px);
+  --w:clamp(164px,min(53.33vw - 86.67px,22.4vw + 5.6svh + 16.96px,max(174.08px,12svh + 90.08px)),180px)}}}
 
 /* ---------- SECTION ---------- */
 section{padding:120px 0}
