@@ -105,21 +105,24 @@ a{color:inherit;text-decoration:none}
 @media (max-width:640px){.page-hero img.bd-hero.bd-hero-lesson{object-position:70% 50%}}
 /* 엔드라인 로고 + 엠버서더 문구 — [대관] 머리 사진(김민지 코치) 오른쪽 아래에 사진과 따로 얹은 한 묶음: 흰 로고(images/endline-logo-white.svg, 원본 ~/Downloads/endline logo full.ai 벡터) 아래 문구 한 줄(오른쪽 정렬).
    옮기거나 키우려면 숫자만: --x = 오른쪽 끝에서 · --y = 아래 끝에서 · --w = 로고 폭(높이는 비율대로) · --fs = 문구 글자 크기. 휴대폰(640px 이하)은 아래 @media.
-   PC 는 화면 오른쪽 끝 기준(글자 칸 기준으로 하면 넓은 화면에서 다리 · 신발에 겹침). 한 줄 문구는 23.85em(11px 에 262px)이라 로고보다 넓어 왼쪽으로 나옴 —
-   낮은 노트북 창(1280×720 · 1366×650 · 1536×730)에서도 무릎 · 신발과 20px 넘게 떨어지게 글자는 화면 폭 따라 7.5~10.5px("글씨 줄여줘" · "더 줄여줘" — 9.5~12 → 8.5~10.5 → 7.5~9, 다시 "넓은 화면에서는 조금 키워줘" — 1250 이하 7.5 그대로 · 1536 8.3 → 9.2 · 1750 이상 9 → 10.5), 로고와 문구 사이 .8em("좀 띄어줘 간격" — 전엔 .4em), 묶음은 오른쪽 24 · 아래 20px
-   (사진 실측으로 계산: 넓은 사진 무릎 오른쪽 끝 x 0.796 @ 높이 0.66~0.70, 좁은 사진 신발 x 0.69 · 아래 끝 0.875, 손잡이 x 0.636 · 0.896) */
-.page-hero .hero-endline{--x:24px;--y:20px;--w:clamp(200px,16vw,340px);--fs:clamp(7.5px,.6vw,10.5px);position:absolute;right:var(--x);bottom:var(--y);z-index:2;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
+   PC · 태블릿: 화면을 줄여도 문구 글씨와 아래 여백은 큰 화면과 같게("화면 줄였을 때도 하단에 여백" · "조금만 줄이면 글씨가 바로 작아지는데 큰 화면이랑 어느 정도 똑같이, 모바일 빼고")
+   — 문구 10px(1750 폭 이상 10.5px), 아래 20px, 로고와 문구 사이 .8em, 오른쪽 24px. 로고는 화면 오른쪽 끝 기준 16vw(200~340px) — 더 키우면 낮은 노트북 창(1280×720)에서 무릎에 닿음.
+   (사진 실측으로 계산: 넓은 사진 무릎 오른쪽 끝 x 0.796 @ 높이 0.66~0.70, 좁은 사진 신발 x 0.69 · 아래 끝 0.875, 손잡이 x 0.636 · 0.896 — 화면 크기 60여 가지에서 사람과 12px 넘게 떨어짐) */
+.page-hero .hero-endline{--x:24px;--y:20px;--w:clamp(200px,16vw,340px);--fs:clamp(10px,.6vw,10.5px);position:absolute;right:var(--x);bottom:var(--y);z-index:2;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
 .page-hero .hero-endline img{position:static;width:var(--w);height:auto}
 .page-hero .he-cap{margin-top:.8em;font-size:var(--fs);font-weight:500;line-height:1.45;letter-spacing:-.01em;white-space:nowrap}
 .page-hero .he-cap b{font-weight:700}
 .page-hero[data-hero="lesson"] .hero-endline{display:none}
-/* 좁은 화면용 사진(-narrow, badminton.html <source> 와 같은 조건)에선 묶음이 신발 · 라켓 손잡이 바로 아래라 조금 더 아래로 */
-@media (max-width:950px),(max-aspect-ratio:129/100){.page-hero .hero-endline{--y:16px}}
-/* 휴대폰: 글자 묶음('배드민턴, 제대로 배우면 달라집니다.' 아래 끝 = 사진 아래 끝에서 40px)은 그대로 두고 그 아래 40px 띠에 로고 + 문구를 작게 —
-   글자를 올리면 흰 운동화에 걸려서 묶음을 줄임(로고 160px · 문구 7px — "글씨 줄여줘" · "더 줄여줘"로 9.5 → 8 → 7px, 로고 폭과 비슷 · 줄 간격 촘촘히, 로고와 문구 사이 5px("좀 띄어줘 간격" — 전엔 3px), 아래 7px) */
+/* 좁은 화면용 사진(-narrow, badminton.html <source> 와 같은 조건): 좁은 창(641~850 폭)에선 200px 로고가 신발 · 라켓 손잡이에 닿아서 로고만 닿지 않을 만큼 줄임. 문구 글씨 · 아래 여백은 그대로.
+   로고 폭 = 아래 셋 중 가장 큰 것(최대 200px): 38vw - 124px(낮은 창 — 사진이 작음) · min(39vw - 87px, 110vh - 686px)(높이 765 이상 — 사진이 커지며 사람이 위로) · 89vh - 687px(키 큰 태블릿).
+   예) 641×700 120px · 641×860 163px · 700×860 186px · 760×860부터 200px · 아이패드 세로 200px — 창 크기 2,400여 가지에서 사람과 11px 넘게 떨어짐 */
+@media (max-width:950px),(max-aspect-ratio:129/100){.page-hero .hero-endline{--w:min(clamp(200px,16vw,340px),max(38vw - 124px,min(39vw - 87px,110vh - 686px),89vh - 687px))}}
+/* 휴대폰: 로고 160px · 문구 7px(문구 폭이 로고와 비슷) · 로고와 문구 사이 5px · 줄 간격 촘촘히(1.1).
+   아래 여백 11px("화면 줄였을 때도 하단에 여백" — 전엔 7px). 더 띄우면 로고가 '배드민턴, 제대로 배우면 달라집니다.' 글자에 붙고,
+   그 글자를 올리면 사파리 폰(머리 사진 높이 420px)에서 글자 윗부분이 흰 운동화 밑창에 걸림 — 그래서 글자 자리는 그대로 */
 @media (max-width:640px){
-  .page-hero .hero-endline{--x:16px;--y:7px;--w:160px;--fs:7px}
-  .page-hero .he-cap{margin-top:5px;line-height:1.25}
+  .page-hero .hero-endline{--x:16px;--y:11px;--w:160px;--fs:7px}
+  .page-hero .he-cap{margin-top:5px;line-height:1.1}
 }
 
 /* ---------- SECTION ---------- */
