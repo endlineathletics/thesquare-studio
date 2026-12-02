@@ -407,13 +407,15 @@
     const near = other && (joins(state.sel.date) && dayAfter(state.sel.date) === D
       || joins(D) && dayAfter(D) === state.sel.date && state.sel.e < slotsFor(state.sel.date).length);
     const tip = sel && sel.off === 0 && sel.e === list.length - 1 && joins(D);
-    $('bkElse').hidden = !other && !tip;
-    $('bkElse').classList.toggle('is-next', !other && !!tip);   // [다음 날 보기]일 때만 강조 (booking.css .bk2-else.is-next — 2026-12-02)
+    $('bkElse').hidden = !other;
     if (other) {
       $('bkElse').innerHTML = `<span>담아 둔 시간 <b>${esc(head(state.sel))}</b> · ${near ? '같은 코트의 이 날 칸을 누르면 자정 넘어 이어서 담겨요' : '이 날 칸을 누르면 새로 잡혀요'}</span><button type="button" data-go>그 날 보기</button>`;
-    } else if (tip) {
-      $('bkElse').innerHTML = `<span>${NEXT_TIP}</span><button type="button" data-next>다음 날 보기 →</button>`;
     }
+    // [다음 날 보기]는 표 바로 밑 — 상자 안 23:00 줄 아래 (2026-12-02 사용자 "홈페이지에서도 다음날보기 아래에" — 관리앱 직접 등록처럼, 강조는 booking.css .bk2-else.is-next).
+    // '담아 둔 시간' 띠는 표 위 그대로. 새로 생기면 다 그린 뒤 상자 안에서 보이게 (showNext)
+    const nx = $('bkNext'), nxNew = !!tip && nx.hidden;
+    nx.hidden = !tip;
+    if (tip) nx.innerHTML = `<span>${NEXT_TIP}</span><button type="button" data-next>다음 날 보기 →</button>`;
     $('bkEmpty').hidden = list.length > 0;
     if (!list.length) { grid.innerHTML = ''; return; }
     const had = grid.contains(document.activeElement);
@@ -443,6 +445,14 @@
     grid.setAttribute('aria-busy', String(!ready(D)));
     if (had) focusCell(f.c, f.i, true);   // 다시 그려도 키보드 포커스 유지
     scrollStart();
+    if (nxNew) showNext();
+  }
+  /** [다음 날 보기] 띠가 새로 생기면 표 상자 안에서 보이게 — 23:00 줄 바로 밑이라 상자 아래 끝에 가려질 수 있음 (페이지 스크롤은 그대로) */
+  function showNext() {
+    const box = $('bkScroll'), n = $('bkNext');
+    if (!box.clientHeight) return;
+    const over = n.offsetTop + n.offsetHeight - box.scrollTop - box.clientHeight;
+    if (over > 0) box.scrollTo({ top: box.scrollTop + over, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   /** 레슨 칸 묶음 (2026-11-17 사용자 "레슨 타임은 묶어서 레슨 글자 하나만, 오전반인지 유소년반인지도") — 한 열에서 같은 반 이름이 이어진 칸을 한 덩어리로,
       옆 열 덩어리와 시간·반이 같으면 가로로도 합침. → { top: Map("열|줄" → {rs, cs, name}) 왼쪽 위 칸, skip: Set("열|줄") 덩어리에 덮인 칸 } */
@@ -726,10 +736,8 @@
     say(`${summary(state.sel)}. 이름과 연락처를 입력해 예약을 신청해주세요`);
   });
   $('bkSel').addEventListener('click', e => { if (e.target.closest('[data-edit]')) backToGrid(); });
-  $('bkElse').addEventListener('click', e => {
-    if (e.target.closest('[data-go]')) backToGrid();
-    else if (e.target.closest('[data-next]') && joins(state.date)) goDate(dayAfter(state.date));
-  });
+  $('bkElse').addEventListener('click', e => { if (e.target.closest('[data-go]')) backToGrid(); });
+  $('bkNext').addEventListener('click', e => { if (e.target.closest('[data-next]') && joins(state.date)) goDate(dayAfter(state.date)); });
   $('bkClear').addEventListener('click', () => {
     if (!state.sel) return;
     if (state.sending) { flashWarn(SENDING_WARN); say(SENDING_WARN); return; }
