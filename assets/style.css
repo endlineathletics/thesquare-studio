@@ -106,20 +106,20 @@ a{color:inherit;text-decoration:none}
 /* 엔드라인 로고 + 엠버서더 문구 — [대관] 머리 사진(김민지 코치) 오른쪽 아래에 사진과 따로 얹은 한 묶음: 흰 로고(images/endline-logo-white.svg, 원본 ~/Downloads/endline logo full.ai 벡터) 아래 문구 한 줄(오른쪽 정렬).
    옮기거나 키우려면 숫자만: --x = 오른쪽 끝에서 · --y = 아래 끝에서 · --w = 로고 폭(높이는 비율대로) · --fs = 문구 글자 크기. 휴대폰(640px 이하)은 아래 @media.
    PC 는 화면 오른쪽 끝 기준(글자 칸 기준으로 하면 넓은 화면에서 다리 · 신발에 겹침). 한 줄 문구는 23.85em(11px 에 262px)이라 로고보다 넓어 왼쪽으로 나옴 —
-   낮은 노트북 창(1280×720 · 1366×650 · 1536×730)에서도 무릎 · 신발과 20px 넘게 떨어지게 글자는 화면 폭 따라 7.5~9px("글씨 줄여줘" · "더 줄여줘" — 9.5~12 → 8.5~10.5 → 지금), 묶음은 오른쪽 24 · 아래 20px
+   낮은 노트북 창(1280×720 · 1366×650 · 1536×730)에서도 무릎 · 신발과 20px 넘게 떨어지게 글자는 화면 폭 따라 7.5~9px("글씨 줄여줘" · "더 줄여줘" — 9.5~12 → 8.5~10.5 → 지금), 로고와 문구 사이 .8em("좀 띄어줘 간격" — 전엔 .4em), 묶음은 오른쪽 24 · 아래 20px
    (사진 실측으로 계산: 넓은 사진 무릎 오른쪽 끝 x 0.796 @ 높이 0.66~0.70, 좁은 사진 신발 x 0.69 · 아래 끝 0.875, 손잡이 x 0.636 · 0.896) */
 .page-hero .hero-endline{--x:24px;--y:20px;--w:clamp(200px,16vw,340px);--fs:clamp(7.5px,.54vw,9px);position:absolute;right:var(--x);bottom:var(--y);z-index:2;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
 .page-hero .hero-endline img{position:static;width:var(--w);height:auto}
-.page-hero .he-cap{margin-top:.4em;font-size:var(--fs);font-weight:500;line-height:1.45;letter-spacing:-.01em;white-space:nowrap}
+.page-hero .he-cap{margin-top:.8em;font-size:var(--fs);font-weight:500;line-height:1.45;letter-spacing:-.01em;white-space:nowrap}
 .page-hero .he-cap b{font-weight:700}
 .page-hero[data-hero="lesson"] .hero-endline{display:none}
 /* 좁은 화면용 사진(-narrow, badminton.html <source> 와 같은 조건)에선 묶음이 신발 · 라켓 손잡이 바로 아래라 조금 더 아래로 */
 @media (max-width:950px),(max-aspect-ratio:129/100){.page-hero .hero-endline{--y:16px}}
 /* 휴대폰: 글자 묶음('배드민턴, 제대로 배우면 달라집니다.' 아래 끝 = 사진 아래 끝에서 40px)은 그대로 두고 그 아래 40px 띠에 로고 + 문구를 작게 —
-   글자를 올리면 흰 운동화에 걸려서 묶음을 줄임(로고 160px · 문구 7px — "글씨 줄여줘" · "더 줄여줘"로 9.5 → 8 → 7px, 로고 폭과 비슷 · 줄 간격 촘촘히, 아래 8px) */
+   글자를 올리면 흰 운동화에 걸려서 묶음을 줄임(로고 160px · 문구 7px — "글씨 줄여줘" · "더 줄여줘"로 9.5 → 8 → 7px, 로고 폭과 비슷 · 줄 간격 촘촘히, 로고와 문구 사이 5px("좀 띄어줘 간격" — 전엔 3px), 아래 7px) */
 @media (max-width:640px){
-  .page-hero .hero-endline{--x:16px;--y:8px;--w:160px;--fs:7px}
-  .page-hero .he-cap{margin-top:3px;line-height:1.25}
+  .page-hero .hero-endline{--x:16px;--y:7px;--w:160px;--fs:7px}
+  .page-hero .he-cap{margin-top:5px;line-height:1.25}
 }
 
 /* ---------- SECTION ---------- */
