@@ -57,6 +57,13 @@
 .bk2-else[hidden]{display:none}
 .bk2-else b{color:var(--ink);font-weight:700}
 .bk2-else button{flex:none;border:1px solid var(--blue);background:#fff;color:var(--blue);font:700 12px var(--sans);padding:6px 10px;cursor:pointer}
+/* [다음 날 보기 →] 강조 (2026-12-02 사용자 "다음 날 보기 버튼 강조" — 관리앱 직접 등록과 같이): 띠에 파란 테두리(안쪽 2px)·굵은 글 + 꽉 찬 파란 버튼(.bk2-go 처럼),
+   띠가 나타날 때마다 바탕이 두 번 깜빡. booking.js 가 [다음 날 보기]일 때만 .is-next — '담아 둔 시간' 띠는 그대로. 휴대폰(≤640px)은 버튼이 한 줄 전체. 움직임 줄이기 설정이면 깜빡임 없음 */
+.bk2-else.is-next{background:#e8f0ff;box-shadow:inset 0 0 0 2px var(--blue);font-size:13.5px;font-weight:700;color:var(--ink)}
+.bk2-else.is-next button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border:0;background:var(--blue);color:#fff;font:800 14px var(--sans);letter-spacing:-.01em;box-shadow:0 6px 16px rgba(0,88,252,.3)}
+.bk2-else.is-next button:hover{background:#1a6bff}
+@media (prefers-reduced-motion:no-preference){.bk2-else.is-next:not([hidden]){animation:bk-next-flash .9s ease-out 2}}
+@keyframes bk-next-flash{from{background:#bcd3ff}to{background:#e8f0ff}}
 
 /* 표 상자 — 정해진 높이 안에서만 세로 스크롤, 머리줄(코트)과 왼쪽 시간 열은 붙어 있음.
    높이는 화면 높이에도 맞춤 — 위 메뉴·탭(약 145px)과 아래 요약 바(약 76px) 사이에 상자가 다 들어가게 (세로가 짧은 노트북 · 가로로 든 휴대폰) */
@@ -163,6 +170,7 @@
   .bk2-card-h{padding:12px}
   .bk2-day b{font-size:16px}
   .bk2-else{padding:10px 12px}
+  .bk2-else.is-next button{flex:1 1 100%}
   .bk2-scroll{max-height:55vh;max-height:clamp(150px,min(55svh,calc(100svh - 200px)),55svh)}
   .bk2-grid .bk2-t{width:62px;padding:0 4px 0 10px}
   .bk2-grid thead th{padding:10px 2px 8px;font-size:11.5px;letter-spacing:.04em}

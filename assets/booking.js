@@ -408,6 +408,7 @@
       || joins(D) && dayAfter(D) === state.sel.date && state.sel.e < slotsFor(state.sel.date).length);
     const tip = sel && sel.off === 0 && sel.e === list.length - 1 && joins(D);
     $('bkElse').hidden = !other && !tip;
+    $('bkElse').classList.toggle('is-next', !other && !!tip);   // [다음 날 보기]일 때만 강조 (booking.css .bk2-else.is-next — 2026-12-02)
     if (other) {
       $('bkElse').innerHTML = `<span>담아 둔 시간 <b>${esc(head(state.sel))}</b> · ${near ? '같은 코트의 이 날 칸을 누르면 자정 넘어 이어서 담겨요' : '이 날 칸을 누르면 새로 잡혀요'}</span><button type="button" data-go>그 날 보기</button>`;
     } else if (tip) {
