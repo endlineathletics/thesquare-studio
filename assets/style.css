@@ -103,12 +103,26 @@ a{color:inherit;text-decoration:none}
 .page-hero img.bd-hero.bd-hero-lesson{object-position:80% 55%}
 @media (max-width:950px),(max-aspect-ratio:129/100){.page-hero img.bd-hero.bd-hero-lesson{object-position:70% 50%}}
 @media (max-width:640px){.page-hero img.bd-hero.bd-hero-lesson{object-position:70% 50%}}
-/* 엔드라인 로고 — [대관] 머리 사진(김민지 코치) 오른쪽 아래에 사진과 따로 얹은 흰 로고(images/endline-logo-white.svg, 원본 ~/Downloads/endline logo full.ai 벡터).
-   옮기거나 키우려면 숫자만: --x = 오른쪽 끝에서 · --y = 아래 끝에서 · --w = 로고 폭(높이는 비율대로). 휴대폰(640px 이하)은 아래 줄.
-   PC 는 화면 오른쪽 끝 기준(글자 칸 기준으로 하면 넓은 화면에서 다리 · 신발에 겹침), 폭은 화면 따라 커졌다 작아져 1280 · 1440 에서도 무릎에 안 닿게 */
-.page-hero img.hero-endline{--x:32px;--y:28px;--w:clamp(200px,18vw,340px);inset:auto var(--x) var(--y) auto;width:var(--w);height:auto;object-fit:contain;z-index:2;pointer-events:none}
+/* 엔드라인 로고 + 엠버서더 문구 — [대관] 머리 사진(김민지 코치) 오른쪽 아래에 사진과 따로 얹은 한 묶음: 문구 2줄(오른쪽 정렬) 아래 흰 로고(images/endline-logo-white.svg, 원본 ~/Downloads/endline logo full.ai 벡터).
+   옮기거나 키우려면 숫자만: --x = 오른쪽 끝에서 · --y = 아래 끝에서 · --w = 로고 폭(높이는 비율대로) · --fs = 문구 글자 크기. 휴대폰(640px 이하)은 아래 @media.
+   PC 는 화면 오른쪽 끝 기준(글자 칸 기준으로 하면 넓은 화면에서 다리 · 신발에 겹침), 폭은 화면 따라 커졌다 작아짐 — 16vw: 흔한 노트북 창(1536×730 · 1366×650)처럼 낮은 화면에서도 무릎과 30px 넘게 떨어지게(18vw 땐 1536×730 에서 5px) */
+.page-hero .hero-endline{--x:32px;--y:28px;--w:clamp(200px,16vw,340px);--fs:clamp(11px,.85vw,13px);position:absolute;right:var(--x);bottom:var(--y);z-index:2;width:var(--w);text-align:right;pointer-events:none}
+.page-hero .hero-endline img{position:static;width:100%;height:auto}
+.page-hero .he-cap{margin-bottom:.6em;font-size:var(--fs);font-weight:500;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+.page-hero .he-cap b{font-weight:700}
 .page-hero[data-hero="lesson"] .hero-endline{display:none}
-@media (max-width:640px){.page-hero img.hero-endline{--x:16px;--y:16px;--w:180px}}
+/* 좁은 화면용 사진(-narrow, badminton.html <source> 와 같은 조건)에선 묶음이 신발 · 라켓 손잡이 바로 아래라 조금 더 아래로 */
+@media (max-width:950px),(max-aspect-ratio:129/100){.page-hero .hero-endline{--y:20px}}
+/* 641~849px 에서 화면이 낮으면 문구 자리가 신발 · 라켓 손잡이에 겹쳐 문구는 숨기고 로고만 — 실측(-narrow 사진): 오른쪽 신발 끝 x 0.69 · 아래 끝 높이 0.875, 손잡이 x 0.636 · 0.896.
+   768×1024(아이패드) · 744×1133(아이패드 미니) · 800 이상 태블릿은 문구까지 보임 */
+@media (min-width:641px) and (max-width:701px) and (max-height:1136px),(min-width:641px) and (max-width:762px) and (max-height:735px),(min-width:641px) and (max-width:849px) and (min-height:736px) and (max-height:945px){.page-hero .he-cap{display:none}}
+/* 휴대폰: 문구 자리가 아래 글자('배드민턴, 제대로 배우면 달라집니다.')와 겹쳐서 지금은 로고만(글자 위치 그대로).
+   폰에도 문구를 보이려면 [대관] 사진일 때 글자 묶음을 올려야 함 — 아래 주석 두 줄(.he-cap 숨김 빼기 + 아래 여백 40 → 80px)이 그 안, 사용자 확인 대기 */
+@media (max-width:640px){
+  .page-hero .hero-endline{--x:16px;--y:16px;--w:180px;--fs:11px}
+  .page-hero .he-cap{display:none}
+  /* .page-hero[data-hero="rental"] .wrap{padding-bottom:80px} */
+}
 
 /* ---------- SECTION ---------- */
 section{padding:120px 0}
