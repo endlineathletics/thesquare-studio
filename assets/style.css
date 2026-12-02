@@ -103,6 +103,12 @@ a{color:inherit;text-decoration:none}
 .page-hero img.bd-hero.bd-hero-lesson{object-position:80% 55%}
 @media (max-width:950px),(max-aspect-ratio:129/100){.page-hero img.bd-hero.bd-hero-lesson{object-position:70% 50%}}
 @media (max-width:640px){.page-hero img.bd-hero.bd-hero-lesson{object-position:70% 50%}}
+/* 엔드라인 로고 — [대관] 머리 사진(김민지 코치) 오른쪽 아래에 사진과 따로 얹은 흰 로고(images/endline-logo-white.svg, 원본 ~/Downloads/endline logo full.ai 벡터).
+   옮기거나 키우려면 숫자만: --x = 오른쪽 끝에서 · --y = 아래 끝에서 · --w = 로고 폭(높이는 비율대로). 휴대폰(640px 이하)은 아래 줄.
+   PC 는 화면 오른쪽 끝 기준(글자 칸 기준으로 하면 넓은 화면에서 다리 · 신발에 겹침), 폭은 화면 따라 커졌다 작아져 1280 · 1440 에서도 무릎에 안 닿게 */
+.page-hero img.hero-endline{--x:32px;--y:28px;--w:clamp(200px,18vw,340px);inset:auto var(--x) var(--y) auto;width:var(--w);height:auto;object-fit:contain;z-index:2;pointer-events:none}
+.page-hero[data-hero="lesson"] .hero-endline{display:none}
+@media (max-width:640px){.page-hero img.hero-endline{--x:16px;--y:16px;--w:180px}}
 
 /* ---------- SECTION ---------- */
 section{padding:120px 0}
