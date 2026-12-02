@@ -106,9 +106,11 @@ a{color:inherit;text-decoration:none}
 /* 엔드라인 로고 + 엠버서더 문구 — [대관] 머리 사진(김민지 코치) 오른쪽 아래에 사진과 따로 얹은 한 묶음: 흰 로고(images/endline-logo-white.svg, 원본 ~/Downloads/endline logo full.ai 벡터) 아래 문구 한 줄(오른쪽 정렬).
    옮기거나 키우려면 숫자만: --x = 오른쪽 끝에서 · --y = 아래 끝에서 · --w = 로고 폭(높이는 비율대로) · --fs = 문구 글자 크기. 휴대폰(640px 이하)은 아래 @media.
    PC · 태블릿: 화면을 줄여도 문구 글씨와 아래 여백은 큰 화면과 같게("화면 줄였을 때도 하단에 여백" · "조금만 줄이면 글씨가 바로 작아지는데 큰 화면이랑 어느 정도 똑같이, 모바일 빼고")
-   — 문구 10px(1750 폭 이상 10.5px), 아래 20px, 로고와 문구 사이 .8em, 오른쪽 24px. 로고는 화면 오른쪽 끝 기준 16vw(200~340px) — 더 키우면 낮은 노트북 창(1280×720)에서 무릎에 닿음.
-   (사진 실측으로 계산: 넓은 사진 무릎 오른쪽 끝 x 0.796 @ 높이 0.66~0.70, 좁은 사진 신발 x 0.69 · 아래 끝 0.875, 손잡이 x 0.636 · 0.896 — 화면 크기 60여 가지에서 사람과 12px 넘게 떨어짐) */
-.page-hero .hero-endline{--x:24px;--y:20px;--w:clamp(200px,16vw,340px);--fs:clamp(10px,.6vw,10.5px);position:absolute;right:var(--x);bottom:var(--y);z-index:2;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
+   — 문구 10px(1750 폭 이상 10.5px), 로고와 문구 사이 .8em, 오른쪽 24px. 로고는 화면 오른쪽 끝 기준 16vw(200~340px) — 더 키우면 낮은 노트북 창(1280×720)에서 무릎에 닿음.
+   아래 여백은 20px 에서 큰 화면일수록 올라감("화면 키웠을 때도 위치 좀 올려줘") — 창 높이의 4.2%(최대 60px): 1280×720 30 · 1512×860 36 · 1920×1080 45 · 2560×1440 60px.
+   폭 950 이하는 20px 그대로, 폭 1,000 안팎 낮은 창은 무릎에 닿지 않게 8vw - 56px 까지.
+   (사진 실측으로 계산: 넓은 사진 무릎 오른쪽 끝 x 0.796 @ 높이 0.66~0.70, 좁은 사진 신발 x 0.69 · 아래 끝 0.875, 손잡이 x 0.636 · 0.896 — 넓은 사진 창 크기 2,500여 가지에서 사람과 12px 넘게 떨어짐) */
+.page-hero .hero-endline{--x:24px;--y:clamp(20px,min(4.2vh,8vw - 56px),60px);--w:clamp(200px,16vw,340px);--fs:clamp(10px,.6vw,10.5px);position:absolute;right:var(--x);bottom:var(--y);z-index:2;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
 .page-hero .hero-endline img{position:static;width:var(--w);height:auto}
 .page-hero .he-cap{margin-top:.8em;font-size:var(--fs);font-weight:500;line-height:1.45;letter-spacing:-.01em;white-space:nowrap}
 .page-hero .he-cap b{font-weight:700}
