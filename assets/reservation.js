@@ -15,6 +15,9 @@
   form.addEventListener('submit', e => e.preventDefault());
   const CFG = window.BOOKING || {};
   const PHONE = (CFG.spaces && CFG.spaces.badminton && CFG.spaces.badminton.phone) || '010-7569-1861';   // 대관 문의 번호
+  // 원데이(레슨) 문의 번호 — apply-config.js(window.APPLY.phone) 그대로, 없으면 레슨 번호 (2026-12-04 원데이 손님 취소)
+  const AP = (window.APPLY && window.APPLY.phone) || '';
+  const LESSON_PHONE = (AP && typeof AP === 'object' ? AP.badminton : AP) || '010-7576-1861';
   const WAIT = 30;   // 보낸 뒤 다시 누를 수 있을 때까지 (초)
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -23,7 +26,8 @@
   const lead = $('rsvLead'), list = $('rsvList'), notes = $('rsvNotes'), notice = $('rsvNotice');
   const LABEL = btn.textContent;
   const TEL = `<a href="tel:${esc(PHONE)}">${esc(PHONE)}</a>`;
-  const SENT = `입력하신 번호로 신청하신 대관이 있으면 링크를 보냈습니다. 몇 분 안에 오지 않으면 번호를 다시 확인하시거나 대관 문의 ${TEL}로 연락해 주세요.`;
+  const LTEL = `<a href="tel:${esc(LESSON_PHONE)}">${esc(LESSON_PHONE)}</a>`;
+  const SENT = `입력하신 번호로 신청하신 대관·원데이가 있으면 링크를 보냈습니다. 몇 분 안에 오지 않으면 번호를 다시 확인하시거나 대관 문의 ${TEL}로 연락해 주세요.`;
   const LIMITED = ['rate_limited', 'too_many', 'limited', 'busy'];   // 횟수 초과 등 — 잠시 뒤 다시
   const TOKEN = new URLSearchParams(location.search).get('t') || '';
   let busy = false, left = 0, timer = 0, data = null;
@@ -135,7 +139,45 @@
     return `<div class="rsv-est"><div class="rsv-est-h"><span>지금 취소하면 예상 환불</span><b>${won(est.amount)}</b></div><ul>${rows}</ul></div>`;
   }
 
+  /* 원데이 카드 (2026-12-04 — 수업 시작 24시간 전까지만 손님 취소, 전액 카드 결제 취소) */
+  const odNote = c => `취소하면 결제하신 ${won(c.estimate ? c.estimate.amount : c.total)} 전액이 카드 결제 취소로 환불돼요. 수업 시작 ${c.cancelHours || 24}시간 전까지만 취소할 수 있어요.`;
+  function onedayHtml(c) {
+    const f = c.lines[0] || { d: '', time: '', where: '' };
+    const dl = [['신청번호', esc(c.no)], ['수업', esc(lineText(f))], ['신청자', esc(c.who)], ['금액', `<b>${won(c.total)}</b>`]];
+    if (c.pay) {
+      const how = [c.pay.how, c.pay.card, c.pay.at].filter(Boolean).map(esc).join(' · ');
+      const receipt = c.pay.receipt ? ` <a href="${esc(c.pay.receipt)}" target="_blank" rel="noopener noreferrer">영수증</a>` : '';
+      dl.push(['결제', `${how}${receipt}`]);
+    }
+    if (c.cancelledAt) dl.push(['취소한 때', esc(c.cancelledAt)]);
+    if (c.refund) dl.push(['환불', `<b class="rsv-refund">${esc(c.refund)}</b>`]);
+    let foot = '';
+    if (c.canCancel) {
+      foot = `<div class="rsv-cancel">
+        <button type="button" class="rsv-cancel-btn" data-cancel="${esc(c.no)}">원데이 취소</button>
+        <p class="rsv-note">${esc(odNote(c))}</p></div>`;
+    } else if (c.busy) {
+      foot = `<p class="rsv-note">취소(환불)를 처리하는 중이에요. 잠시 뒤 다시 열어 주세요.</p>`;
+    } else if (c.late) {
+      foot = `<p class="rsv-note">수업 시작 ${esc(c.cancelHours || 24)}시간 전이 지나 여기서는 취소할 수 없어요. 레슨 문의 ${LTEL}로 연락해 주세요.</p>`;
+    } else if (c.started) {
+      foot = `<p class="rsv-note">수업 시작 시각이 지나 여기서는 취소할 수 없어요. 레슨 문의 ${LTEL}로 연락해 주세요.</p>`;
+    }
+    return `<details class="rsv-bk" id="b-${esc(c.no)}"${c.upcoming ? ' open' : ''}>
+      <summary>
+        <span class="rsv-top"><span class="rsv-chip ${esc(c.tone)}">${esc(c.label)}</span>${c.when ? `<span class="rsv-left">${esc(c.when)}</span>` : ''}</span>
+        <span class="rsv-when">${esc(f.d)} ${esc(f.time)}</span>
+        <span class="rsv-sub">${esc(f.where)}</span>
+      </summary>
+      <div class="rsv-body">
+        <dl class="rsv-dl">${dl.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
+        ${foot}
+      </div>
+    </details>`;
+  }
+
   function cardHtml(c) {
+    if (c.kind === 'oneday') return onedayHtml(c);
     const f = c.lines[0] || { d: '', time: '', where: '' };
     const dl = [['예약번호', esc(c.no)], ['이용', c.lines.map(l => esc(lineText(l))).join('<br>')]];
     if (c.offLines.length) dl.push(['취소한 시간', c.offLines.map(l => `<s>${esc(lineText(l))}</s>`).join('<br>')]);
@@ -177,16 +219,18 @@
   function render(v) {
     data = v;
     hideForm();
-    lead.textContent = `${v.phone} 번호로 신청하신 대관이에요.`;
+    const what = v.hasOneday ? (v.hasRental === false ? '원데이' : '예약') : '대관';     // 원데이가 섞이면 '예약' (2026-12-04)
+    const isOd = what === '원데이';                                                       // 받침 없음 — '원데이예요' · '원데이가'
+    lead.textContent = `${v.phone} 번호로 신청하신 ${what}${isOd ? '예요' : '이에요'}.`;
     const up = v.cards.filter(c => c.upcoming), past = v.cards.filter(c => !c.upcoming);
     const tel = v.tel || PHONE;
     list.innerHTML = `
-      ${up.length ? `<h2 class="rsv-h">다가오는 대관</h2>${up.map(cardHtml).join('')}` : '<p class="rsv-empty">다가오는 대관이 없어요.</p>'}
-      ${past.length ? `<h2 class="rsv-h">지난 대관</h2>${past.map(cardHtml).join('')}` : ''}
+      ${up.length ? `<h2 class="rsv-h">다가오는 ${what}</h2>${up.map(cardHtml).join('')}` : `<p class="rsv-empty">다가오는 ${what}${isOd ? '가' : '이'} 없어요.</p>`}
+      ${past.length ? `<h2 class="rsv-h">지난 ${what}</h2>${past.map(cardHtml).join('')}` : ''}
       ${v.policy ? `<details class="rsv-policy"><summary>${esc(v.policy.title || '대관 환불 규정')}</summary><div class="rsv-policy-body">${esc(v.policy.body)}</div></details>` : ''}
       <div class="rsv-help">
-        <p>예약 변경이나 환불 문의는 대관 담당자에게 연락해 주세요.</p>
-        <a class="rsv-tel" href="tel:${esc(tel.replace(/\D/g, ''))}">전화하기 ${esc(tel)}</a>
+        <p>${v.hasRental === false ? '원데이 변경이나 환불 문의는 레슨 담당자에게 연락해 주세요.' : '예약 변경이나 환불 문의는 대관 담당자에게 연락해 주세요.'}</p>
+        <a class="rsv-tel" href="tel:${esc((v.hasRental === false ? LESSON_PHONE : tel).replace(/\D/g, ''))}">전화하기 ${esc(v.hasRental === false ? LESSON_PHONE : tel)}</a>
       </div>
       <p class="rsv-foot">최근 ${esc(v.checkDays)}일 안에 이용한(하실) 신청만 보여요. 이 링크는 ${esc(v.until)}까지 열려요 — 다른 사람에게 보내지 마세요.</p>`;
     list.hidden = false;
@@ -201,7 +245,7 @@
     try { r = await post({ action: 'rental_view', t: TOKEN }); } catch (e) { r = null; }
     if (r && r.ok) { render(r); return; }
     if (r && r.error === 'link_dead') {
-      showForm('링크가 만료됐거나 잘못된 주소예요. 대관을 신청하신 휴대폰 번호를 입력하시면 새 링크를 보내 드립니다.');
+      showForm('링크가 만료됐거나 잘못된 주소예요. 대관·원데이를 신청하신 휴대폰 번호를 입력하시면 새 링크를 보내 드립니다.');
       return;
     }
     lead.textContent = '';
@@ -217,7 +261,12 @@
     if (!b || busy || !data) return;
     const no = b.getAttribute('data-cancel'), c = data.cards.find(x => x.no === no);
     if (!c) return;
-    const yes = await window.PAYUI.confirm({
+    const od = c.kind === 'oneday';
+    const yes = od ? await window.PAYUI.confirm({
+      title: '이 원데이를 취소할까요?', okText: '원데이 취소하기', noText: '돌아가기',
+      rows: [['신청번호', c.no], ['수업', lineText(c.lines[0])], ['환불', won(c.estimate ? c.estimate.amount : c.total) + ' (카드 결제 취소)']],
+      note: odNote(c) + ' 취소하면 되돌릴 수 없어요.',
+    }) : await window.PAYUI.confirm({
       title: '이 예약을 취소할까요?', okText: '예약 취소하기', noText: '돌아가기',
       rows: [['예약번호', c.no], ['이용', c.lines.map(lineText).join('\n')], ['예상 환불', c.estimate ? (c.estimate.amount ? won(c.estimate.amount) : '0원 (환불 규정상 돌려드릴 금액이 없어요)') : '']],
       note: cancelNote(c),
@@ -227,10 +276,10 @@
     b.disabled = true;
     b.textContent = '취소하는 중…';
     let r = null;
-    try { r = await post({ action: 'rental_cancel', t: TOKEN, no }); } catch (err) { r = null; }
+    try { r = await post({ action: od ? 'oneday_cancel' : 'rental_cancel', t: TOKEN, no }); } catch (err) { r = null; }
     busy = false;
     if (r && r.error === 'link_dead') {
-      showForm('링크가 만료됐거나 잘못된 주소예요. 대관을 신청하신 휴대폰 번호를 입력하시면 새 링크를 보내 드립니다.');
+      showForm('링크가 만료됐거나 잘못된 주소예요. 대관·원데이를 신청하신 휴대폰 번호를 입력하시면 새 링크를 보내 드립니다.');
       return;
     }
     if (r && r.cards) {
