@@ -255,5 +255,22 @@
     off(wrap, !any); off(hint, !any); off(document.querySelector('.lt-lg'), !any);
     off(soon, k && k !== 'wk');
   }
-  tabs.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) pick(b.dataset.k); });
+  /* 2026-12-06 반 탭 고정 (style.css .lk-tabs sticky) — 「탭 고정해줘 그 섹션안에서는」
+     대관·레슨 탭(#secTabs) 높이를 재서 --sec-h 로 → 반 탭이 그 바로 아래에 붙음.
+     내용이 반 탭 밑으로 들어가 있으면 .stuck (아래 줄). 붙어 있을 때 반을 바꾸면 그 반 처음(탭 바로 아래)으로 옮김 —
+     [전체]에서 시간표 끝까지 내린 채 반을 바꾸면 내용이 짧아져 화면이 시간표 밖(강사진)으로 밀려나므로 */
+  const sec = document.getElementById('secTabs'), lr = document.getElementById('lrList');
+  const setH = () => tabs.style.setProperty('--sec-h', sec.getBoundingClientRect().height + 'px');
+  if (sec) { setH(); if (window.ResizeObserver) new ResizeObserver(setH).observe(sec); else addEventListener('resize', setH); }
+  let raf = 0;
+  const mark = () => { raf = 0; tabs.classList.toggle('stuck', !!lr && lr.getBoundingClientRect().top < tabs.getBoundingClientRect().bottom - 1); };
+  addEventListener('scroll', () => { raf = raf || requestAnimationFrame(mark); }, { passive: true });
+  const natTop = () => { tabs.style.position = 'static'; const t = tabs.getBoundingClientRect().top; tabs.style.position = ''; return t; };   // 붙지 않았을 때 자리
+  tabs.addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const top = parseFloat(getComputedStyle(tabs).top) || 0, stuck = natTop() < top - 1;
+    pick(b.dataset.k);
+    if (stuck) { const t = natTop(), h = document.documentElement.style; h.scrollBehavior = 'auto'; scrollTo(0, scrollY + t - top); h.scrollBehavior = ''; }   // 부드럽게 말고 바로 — 탭은 제자리, 내용만 바뀜
+    mark();
+  });
 })();
