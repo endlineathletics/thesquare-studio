@@ -143,6 +143,14 @@ section.tight{padding:90px 0}
 .h-display{font-family:var(--display);font-weight:400;font-size:clamp(44px,6.2vw,92px);line-height:1.06;text-transform:uppercase;letter-spacing:-.005em}
 .h-kr{font-weight:800;font-size:clamp(26px,3vw,40px);line-height:1.3;letter-spacing:-.03em}
 .lead{font-size:16px;line-height:1.8;color:var(--ink-2)}
+/* 대관 섹션 기업·비영리단체 대관 안내 (2026-12-10 센터 "조금 강조") — 파란 왼쪽 줄 + 연한 파란 바탕, 문의 번호는 버튼처럼 */
+.corp-note{margin-top:14px;padding:14px 18px;border-left:4px solid var(--blue);background:rgba(0,88,252,.07);display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.corp-note .cn-t{font-size:16px;font-weight:800;color:var(--ink)}
+.corp-note .cn-s{font-size:14px;color:var(--ink-2)}
+.corp-note .cn-s a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.corp-note .cn-tel{margin-left:auto;padding:7px 14px;background:var(--blue);color:#fff;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+.corp-note .cn-tel:hover{background:#0047d0}
+@media (max-width:560px){.corp-note{padding:12px 14px}.corp-note .cn-t{flex-basis:100%}.corp-note .cn-tel{margin-left:0;margin-top:6px}}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end}
 .photo{position:relative;overflow:hidden;background:var(--paper-2)}
 .photo img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
