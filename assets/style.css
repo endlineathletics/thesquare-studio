@@ -150,6 +150,8 @@ section.tight{padding:90px 0}
 .corp-note .cn-s a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .corp-note .cn-tel{margin-left:auto;padding:7px 14px;background:var(--blue);color:#fff;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
 .corp-note .cn-tel:hover{background:#0047d0}
+.corp-note .cn-t{line-height:1.6}
+.corp-note .cn-t a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media (max-width:560px){.corp-note{padding:12px 14px}.corp-note .cn-t{flex-basis:100%}.corp-note .cn-tel{margin-left:0;margin-top:6px}}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end}
 .photo{position:relative;overflow:hidden;background:var(--paper-2)}
