@@ -196,9 +196,10 @@
     one: ['ADULT · ONCE A WEEK', '성인 주 1회반', W, '<b>금요일</b> · 주 1회 (월 4회)', AE, '오전 <b>월 20만원</b> · 저녁 <b>월 25만원</b>'],
     prv: ['ADULT · PRIVATE', '성인 프라이빗반', '3인 소수정예로 자세 교정과 개인별 약점 보완에 집중합니다. 각자의 수준과 목표에 맞춰 세심하게 지도합니다.', '오전 <b>월 / 화 / 수 / 목 / 금</b> · 저녁 <b>월 / 화 / 수 / 목</b> · 주 1회 (월 4회)', AE, '오전 <b>월 20만원</b> · 저녁 <b>월 25만원</b>'],
     jr: ['JUNIOR · REGULAR', '일반 유소년반', '즐겁게 배드민턴 기본 자세와 기술을 익히고, 학교 배드민턴 수행평가에 필요한 동작을 미리 배우고 연습하는 수업입니다. 기초 체력과 자신감도 함께 키웁니다.', '<b>월·화·수·목</b> 중 하나 · 주 1회 (월 4회)', '15:00–18:00', '<b>월 15만원</b>'],
+    wk: ['ADULT · WEEKEND', '성인 주말반', W, '<b>일요일</b> · 주 1회 (월 4회)', '오전 9:00–15:00', '<b>월 30만원</b>'],
     pf: ['JUNIOR · PERFORMANCE', '주니어 퍼포먼스반', '정확한 기본기와 풋워크, 경기 상황별 기술을 집중적으로 훈련합니다. 기술 완성도와 실전 경기력을 높이고 싶은 주니어를 위한 수업입니다.', '<b>월 / 화 / 수 / 목 / 금</b> 중 하나 · 주 1회 (월 4회)', '15:00–18:00', '<b>월 20만원</b>'],
   };
-  const DAY = ['월', '화', '수', '목', '금'];
+  window.LT_CL = CL;      // 아래 '관리자 반 설정 따라가기'가 요일·시간·수강료 글을 바꿔 넣음
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const coach = n => {
     const c = CO[n] || [n + ' 코치', '', []];
@@ -207,12 +208,13 @@
   let last = null;
   function open(b) {
     const k = Object.keys(CL).find(x => b.classList.contains('lk-' + x)); if (!k) return;
-    const c = CL[k], tr = b.closest('tr'), i = [...tr.children].indexOf(b.closest('td')) - 1;
+    const c = CL[k], tr = b.closest('tr'), i = [...tr.children].indexOf(b.closest('td'));
+    const day = tb.tHead.rows[0].cells[i].textContent.trim();      // 요일은 표 머리에서 (토·일 열이 생길 수 있음)
     const t = tr.querySelector('.lt-tm b').textContent, e = tr.querySelector('.lt-tm small').textContent.replace('– ', '');
     const cos = b.querySelector('em').textContent.split(' · ').map(x => x.trim()).filter(Boolean);
     tb.querySelectorAll('.lt-b.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
     pop.innerHTML = `<div class="lp-co"><div class="lp-h">이 타임 코치</div><div class="lp-cs n${cos.length}">${cos.map(coach).join('')}</div></div>
-      <div class="lp-in lk-${k}"><div class="lp-en">${c[0]}</div><div class="lp-t" id="ltPopT">${c[1]}</div><div><span class="lp-when">${DAY[i]}요일 ${t}–${e}</span></div><p class="lp-d">${c[2]}</p>
+      <div class="lp-in lk-${k}"><div class="lp-en">${c[0]}</div><div class="lp-t" id="ltPopT">${c[1]}</div><div><span class="lp-when">${day}요일 ${t}–${e}</span></div><p class="lp-d">${c[2]}</p>
       <div class="lp-i"><div><em>요일</em><span>${c[3]}</span></div><div><em>시간</em><span>${c[4]}</span></div><div><em>수강료</em><span>${c[5]}</span></div></div>
       <div class="lp-btn"><a class="lp-go" href="badminton-apply.html">레슨 등록 <span aria-hidden="true">→</span></a><a href="oneday.html">원데이 신청 <span aria-hidden="true">→</span></a></div></div>
       <button type="button" class="lp-x" aria-label="닫기">×</button>`;
@@ -241,7 +243,9 @@
   if (!tabs || !tb) return;
   const wrap = document.getElementById('ltWrap'), soon = document.getElementById('ltSoon'), hint = document.querySelector('.lt-hint');
   const off = (el, v) => el && el.classList.toggle('off', !!v);
+  let cur = '';
   function pick(k) {
+    cur = k;
     tabs.querySelectorAll('button').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     document.querySelectorAll('#lrList .lr-r, .lt-lg .lt-lr').forEach(r => off(r, k && r.dataset.k !== k));
     let any = false, first = null;
@@ -253,12 +257,13 @@
     });
     if (first) first.classList.add('first');
     off(wrap, !any); off(hint, !any); off(document.querySelector('.lt-lg'), !any);
-    off(soon, k && k !== 'wk');
+    off(soon, tb.querySelector('.lt-b.lk-wk') || (k && k !== 'wk'));      // 주말반 칸이 시간표에 있으면 오픈 예정 안내는 숨김
   }
   /* 2026-12-06 반 탭 고정 (style.css .lk-tabs sticky) — 「탭 고정해줘 그 섹션안에서는」
      대관·레슨 탭(#secTabs) 높이를 재서 --sec-h 로 → 반 탭이 그 바로 아래에 붙음.
      내용이 반 탭 밑으로 들어가 있으면 .stuck (아래 줄). 붙어 있을 때 반을 바꾸면 그 반 처음(탭 바로 아래)으로 옮김 —
      [전체]에서 시간표 끝까지 내린 채 반을 바꾸면 내용이 짧아져 화면이 시간표 밖(강사진)으로 밀려나므로 */
+  window.ltPick = () => pick(cur);      // 시간표를 다시 그린 뒤 지금 탭대로 다시 거름
   const sec = document.getElementById('secTabs'), lr = document.getElementById('lrList');
   const setH = () => tabs.style.setProperty('--sec-h', sec.getBoundingClientRect().height + 'px');
   if (sec) { setH(); if (window.ResizeObserver) new ResizeObserver(setH).observe(sec); else addEventListener('resize', setH); }
@@ -273,4 +278,119 @@
     if (stuck) { const t = natTop(), h = document.documentElement.style; h.scrollBehavior = 'auto'; scrollTo(0, scrollY + t - top); h.scrollBehavior = ''; }   // 부드럽게 말고 바로 — 탭은 제자리, 내용만 바뀜
     mark();
   });
+})();
+
+/* ---------- 레슨 시간표 — 관리자 반 설정 따라가기 (2026-12-13 「관리자 설정이랑 홈페이지 연결」) ----------
+   관리프로그램 GET api?action=bd_classes (운영 중인 반·타임·코치·수강료 — 모집 마감이어도) 로
+   badminton.html 주간 시간표 칸(table.lt tbody)과 반 카드(#lrList)의 코치·요일·시간·수강료, 칸을 누르면 뜨는 창 글(LT_CL)을 다시 그린다.
+   API 가 안 되거나 반이 하나도 없으면 페이지에 적힌 글 그대로. 반 설명·코치 사진/이력·정원 안내는 손으로 적은 것.
+   반 종류: 프라이빗+유소년 = pf, 프라이빗 = prv, 유소년 = jr, 두 요일 = gen, 토·일 = wk, 나머지 = one.
+   색(.v2…) = 반 카드에 적혀 있던 코치 순서를 이어 쓰고 새 코치 조합은 다음 번호 (style.css .lk-*.vN — 없는 번호는 반 기본색). */
+(function () {
+  const tb = document.querySelector('table.lt'), list = document.getElementById('lrList');
+  const api = window.BOOKING && window.BOOKING.api;
+  if (!tb || !list || !api || !window.fetch) return;
+  const ORDER = ['gen', 'one', 'wk', 'prv', 'jr', 'pf'], PARTS = ['오전', '오후', '저녁'], DAYS = '월화수목금토일';
+  const NAME = { gen: ['성인 일반반', '일반'], one: ['성인 주 1회반', '주 1회'], wk: ['성인 주말반', '주말'], prv: ['성인 프라이빗반', '프라이빗'], jr: ['일반 유소년반', '유소년'], pf: ['주니어 퍼포먼스반', '퍼포먼스'] };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const catOf = c => c.kind === 'private' ? (c.age === 'junior' ? 'pf' : 'prv') : (c.age === 'junior' || /유소년/.test(c.title)) ? 'jr' : c.days.length > 1 ? 'gen' : c.days[0] >= 5 ? 'wk' : 'one';
+  const part = t => t < '13:00' ? '오전' : t < '18:00' ? '오후' : '저녁';
+  const ap = t => { const [h, m] = t.split(':').map(Number); return (h % 24 < 12 ? '오전 ' : '오후 ') + ((h % 12) || 12) + ':' + String(m).padStart(2, '0'); };
+  const won = f => f % 10000 === 0 ? f / 10000 + '만원' : f.toLocaleString('ko-KR') + '원';
+  const uniq = a => [...new Set(a)];
+  const keyOf = names => names.slice().sort().join('|');
+
+  function draw(classes) {
+    // 반 종류마다 [{days, start, end, names, fee, per, grp, startOn}] — 코치가 정해진 타임만
+    const by = {}, vars = {}, shown = {};
+    classes.forEach(c => {
+      if (!c || !Array.isArray(c.days) || !c.days.length || !Array.isArray(c.slots)) return;
+      const k = catOf(c);
+      c.slots.forEach(s => {
+        if (!s.coaches || !s.coaches.length || !/^\d\d:\d\d$/.test(s.start) || !/^\d\d:\d\d$/.test(s.end)) return;
+        (by[k] = by[k] || []).push({ days: c.days, start: s.start, end: s.end, names: s.coaches, fee: c.fee, per: c.perMonth, grp: c.dayGroup, startOn: c.startOn || '' });
+      });
+    });
+    if (!Object.keys(by).length) return false;
+    // 색 번호 — 카드에 적혀 있던 순서 먼저
+    ORDER.forEach(k => {
+      const v = vars[k] = {}, d = shown[k] = {};
+      list.querySelectorAll(`.lr-r[data-k="${k}"] .lr-co .lt-sw`).forEach(sw => {
+        const names = [...sw.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').split('·').map(x => x.trim()).filter(Boolean);
+        const m = sw.className.match(/\bv(\d+)\b/);
+        if (names.length && !(keyOf(names) in v)) { v[keyOf(names)] = m ? +m[1] : 1; d[keyOf(names)] = names; }
+      });
+      (by[k] || []).forEach(e => {
+        const key = keyOf(e.names);
+        if (!(key in v)) { v[key] = Math.max(0, ...Object.values(v)) + 1; d[key] = e.names; }
+        e.key = key; e.v = v[key]; e.show = d[key].join(' · ');
+      });
+    });
+    const vc = v => v > 1 ? ' v' + v : '';
+
+    // 시간표
+    const all = ORDER.flatMap(k => (by[k] || []).map(e => Object.assign({ k }, e)));
+    const cols = [0, 1, 2, 3, 4].concat([5, 6].filter(d => all.some(e => e.days.includes(d))));
+    const times = uniq(all.map(e => e.start + '|' + e.end)).sort();
+    let prev = '';
+    const rows = times.map(t => {
+      const [st, en] = t.split('|'), gs = part(st) !== prev; prev = part(st);
+      const tds = cols.map(d => {
+        const seen = new Set();
+        const bs = all.filter(e => e.start === st && e.end === en && e.days.includes(d)).filter(e => { const id = e.k + e.key; if (seen.has(id)) return false; seen.add(id); return true; })
+          .sort((a, b) => ORDER.indexOf(a.k) - ORDER.indexOf(b.k) || a.v - b.v);
+        return '<td>' + bs.map(e => `<span class="lt-b lk-${e.k}${vc(e.v)}" tabindex="0" role="button" aria-haspopup="dialog"><b><span class="f">${NAME[e.k][0]}</span><span class="s">${NAME[e.k][1]}</span></b><em>${esc(e.show)}</em></span>`).join('') + '</td>';
+      }).join('');
+      return `<tr${gs ? ' class="lt-gs"' : ''}><td class="lt-tm"><b>${st}</b><small>– ${en}</small></td>${tds}</tr>`;
+    });
+    tb.tHead.rows[0].innerHTML = '<th class="lt-tm"><span class="bk-sr">시간</span></th>' + cols.map(d => `<th>${DAYS[d]}</th>`).join('');
+    tb.tBodies[0].innerHTML = rows.join('');
+
+    // 반 카드 · 창 글
+    const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    ORDER.forEach(k => {
+      const es = by[k]; if (!es) return;
+      const parts = PARTS.filter(p => es.some(e => part(e.start) === p)), multi = parts.length > 1;
+      const daysIn = (list, p) => uniq(list.filter(e => !p || part(e.start) === p).flatMap(e => e.days)).sort();
+      // 코치
+      const co = uniq(es.map(e => e.key)).sort((a, b) => vars[k][a] - vars[k][b]).map(key => {
+        const mine = es.filter(e => e.key === key);
+        let label;
+        if (!multi) label = daysIn(mine).map(d => DAYS[d]).join(' · ');
+        else {
+          const ps = parts.filter(p => mine.some(e => part(e.start) === p)).map(p => [daysIn(mine, p).map(d => DAYS[d]).join('·'), p]);
+          label = ps.map((x, i) => (i && ps[i - 1][0] === x[0] ? '' : x[0] + ' ') + x[1]).join(' · ');
+        }
+        return `<span class="lt-sw${vc(vars[k][key])}"><i></i>${esc(shown[k][key].join(' · '))}<small>${esc(label)}</small></span>`;
+      }).join('');
+      // 요일
+      const dtx = ds => ds.length === 1 ? `<b>${DAYS[ds[0]]}요일</b>` : `<b>${ds.map(d => DAYS[d]).join(' / ')}</b> 중 하나`;
+      let day;
+      if (k === 'gen') day = uniq(es.map(e => e.days.map(d => DAYS[d]).join('·'))).sort((a, b) => DAYS.indexOf(a[0]) - DAYS.indexOf(b[0])).map(x => `<b>${x}</b>`).join(' 또는 ');
+      else if (!multi || parts.every(p => daysIn(es, p).join() === daysIn(es, parts[0]).join())) day = dtx(daysIn(es));
+      else day = parts.map(p => `${p} <b>${daysIn(es, p).map(d => DAYS[d]).join(' / ')}</b>`).join(' · ');
+      const opens = uniq(es.map(e => e.startOn)), soon = opens.length === 1 && opens[0] > today ? opens[0] : '';
+      const dayCard = day + (soon ? ` · <b>${+soon.slice(5, 7)}월 ${+soon.slice(8)}일</b> 개강` : '');
+      // 시간
+      const slotsOf = p => uniq(es.filter(e => part(e.start) === p).map(e => e.start + '|' + e.end)).sort();
+      const tm = '<small>1타임 = 1시간</small>' + parts.map(p => `<span class="lr-tl"><b>${p}</b>${slotsOf(p).map(t => `<i>${ap(t.split('|')[0])}~${ap(t.split('|')[1])}</i>`).join('')}</span>`).join('');
+      const span = p => { const ss = slotsOf(p).map(t => t.split('|')); return ss[0][0] + '–' + ss.map(x => x[1]).sort().pop(); };
+      const tmPop = multi ? parts.map(p => p + ' ' + span(p)).join(' · ') : span(parts[0]);
+      // 수강료
+      const feeOf = l => { const f = uniq(l.map(e => e.fee)).sort((a, b) => a - b); return f.length === 1 ? `<b>월 ${won(f[0])}</b>` : `<b>월 ${won(f[0]).replace('만원', '')}~${won(f[f.length - 1])}</b>`; };
+      const fee = uniq(es.map(e => e.fee)).length === 1 || !multi ? feeOf(es) : parts.map(p => `${p} ${feeOf(es.filter(e => part(e.start) === p))}`).join(' · ');
+
+      const card = list.querySelector(`.lr-r[data-k="${k}"]`);
+      if (card) card.querySelectorAll('.lr-i > div').forEach(row => {
+        const em = row.querySelector('em'), sp = em && em.nextElementSibling; if (!sp) return;
+        const t = em.textContent.trim();
+        if (t === '코치') sp.innerHTML = co; else if (t === '요일') sp.innerHTML = dayCard; else if (t === '시간') sp.innerHTML = tm; else if (t === '수강료') sp.innerHTML = fee;
+      });
+      const cl = window.LT_CL && window.LT_CL[k];
+      if (cl) { const per = Math.max(...es.map(e => e.per || 0)); cl[3] = day + (per ? ` · 주 ${per / 4}회 (월 ${per}회)` : ''); cl[4] = tmPop; cl[5] = fee; }
+    });
+    if (window.ltPick) window.ltPick();
+    return true;
+  }
+  fetch(api + '?action=bd_classes').then(r => r.json()).then(r => { if (r && r.ok && Array.isArray(r.classes)) draw(r.classes); }).catch(() => {});
 })();
