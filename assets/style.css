@@ -440,7 +440,7 @@ footer{background:var(--blue-deep);color:#fff;padding:70px 0 40px}
 .lt tbody tr.lt-gs:not(:first-child) td{border-top:6px solid var(--paper-2)}     /* 오전·오후·저녁 사이 띠 */
 /* 같은 반이어도 코치가 다르면 다른 색 (2026-11-27) — 시간표 칸(.lt-b.v2…)과 색 안내 견본(.lt-sw.v2…)이 같이 씀. v1 = 반 기본색(.lk-*) */
 .lk-gen.v2,.lk-gen .v2{--kc:#CBE9FA}.lk-gen.v3,.lk-gen .v3{--kc:#E0DBFB}.lk-gen.v4,.lk-gen .v4{--kc:#B9CCF5}
-.lk-prv.v2,.lk-prv .v2{--kc:#EFE6DA}.lk-prv.v3,.lk-prv .v3{--kc:#F1DDE3}
+.lk-prv.v2,.lk-prv .v2{--kc:#EFE6DA}.lk-prv.v3,.lk-prv .v3{--kc:#F1DDE3}.lk-prv.v4,.lk-prv .v4{--kc:#D9EAE3}
 .lk-jr.v2,.lk-jr .v2{--kc:#EEF3C4}
 .lk-pf.v2,.lk-pf .v2{--kc:#F9DDEB}
 .lt-sw{display:inline-flex;align-items:center;gap:6px;color:#23262e}
