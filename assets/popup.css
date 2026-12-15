@@ -1,0 +1,37 @@
+/* 첫 화면 팝업 (2026-12-15) — 관리프로그램 「홈페이지 팝업」에서 올린 이미지. 모양 = 시안 D(파란 윗줄 · 검은 [확인했어요] · 밑줄 「오늘 하루 보지 않기」).
+   배치: .pp-side 나란히 / .pp-stack 겹쳐 쌓기 · 폰(≤640px)은 아래에서 올라오는 창. 스크립트 assets/popup.js */
+.pp{position:fixed;inset:0;z-index:1000;background:rgba(6,16,31,.55);font-family:var(--sans,'Pretendard',sans-serif);animation:pp-in .2s ease}
+@keyframes pp-in{from{opacity:0}to{opacity:1}}
+.pp *{box-sizing:border-box}
+.pp-card{position:relative;background:#fff;border-top:6px solid var(--blue,#0058FC);box-shadow:0 14px 40px rgba(0,0,0,.35);flex:none}
+.pp-card img{display:block;width:100%;height:auto}
+.pp-card a{display:block}
+.pp-x{position:absolute;right:8px;top:8px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(13,15,20,.6);color:#fff;font-size:19px;line-height:34px;padding:0;cursor:pointer;z-index:2}
+.pp-cta{display:block;width:calc(100% - 32px);margin:12px 16px 2px;padding:13px;border:0;background:var(--ink,#0d0f14);color:#fff;font:700 14px/1.2 inherit;font-family:inherit;cursor:pointer}
+.pp-skip{display:block;margin:0 auto;padding:8px 12px 12px;border:0;background:none;color:var(--ink-2,#4a4f5c);font-size:12.5px;font-family:inherit;text-decoration:underline;cursor:pointer}
+.pp-cta:focus-visible,.pp-skip:focus-visible,.pp-x:focus-visible{outline:2px solid var(--blue,#0058FC);outline-offset:2px}
+
+/* 나란히 — PC: 가운데 한 줄(넘치면 옆으로 스크롤) */
+.pp-side .pp-row{position:absolute;inset:0;display:flex;align-items:center;gap:20px;padding:24px;overflow-x:auto}
+.pp-side .pp-row::before,.pp-side .pp-row::after{content:'';margin:auto}
+/* 겹쳐 쌓기 — PC: 계단처럼 오른쪽 위로 비켜 뒤에 깔림, 맨 위(1번)부터 닫기 */
+.pp-stack .pp-card{position:absolute;left:50%;top:50%}
+
+/* 폰 — 아래에서 올라오는 창 */
+@media (max-width:640px){
+  .pp-side .pp-row{display:none}
+  .pp-sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:6px solid var(--blue,#0058FC);padding-bottom:env(safe-area-inset-bottom)}
+  .pp-track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 14px 0;scrollbar-width:none}
+  .pp-track::-webkit-scrollbar{display:none}
+  .pp-track>*{flex:none;width:82%;scroll-snap-align:center}
+  .pp-track.one{padding:0}
+  .pp-track.one>*{width:100%}
+  .pp-track img{display:block;width:100%;height:auto;max-height:calc(100dvh - 200px);object-fit:contain;background:#fff}
+  .pp-hint{margin:8px 0 0;text-align:center;font-size:12px;color:var(--ink-2,#4a4f5c)}
+  .pp-stack .pp-card{position:absolute;left:0;right:0;top:auto;bottom:0;width:auto!important;transform:none!important;border-top-width:6px;box-shadow:0 -6px 20px rgba(0,0,0,.25);padding-bottom:env(safe-area-inset-bottom)}
+  .pp-stack .pp-card.back{left:14px;right:14px;box-shadow:none}
+  .pp-stack .pp-card.hide{display:none}
+  .pp-stack .pp-card img{max-height:calc(100dvh - 200px);object-fit:contain}
+  .pp-stack .pp-x{display:none}
+}
+@media (min-width:641px){ .pp-sheet{display:none} }
