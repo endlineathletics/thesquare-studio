@@ -179,6 +179,9 @@ section.tight{padding:90px 0}
 .cta-band .nums a{display:block}
 .cta-band .nums small{display:block;font-size:13px;opacity:.8;margin-bottom:4px}
 .cta-band .nums b{font:700 30px 'Inter';letter-spacing:-.03em}
+.cta-band .num3 a{display:flex;align-items:baseline;gap:12px}
+.cta-band .num3 a+a{margin-top:6px}
+.cta-band .num3 i{font-style:normal;font-size:13px;opacity:.8;min-width:3.2em}
 
 /* ---------- ABOUT ---------- */
 .statement{max-width:980px}
