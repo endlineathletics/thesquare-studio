@@ -319,6 +319,22 @@ section.tight{padding:90px 0}
 .rgal-btn{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border:0;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 2px 12px rgba(6,16,31,.18);color:var(--ink);font:400 30px/1 var(--sans);padding:0 0 4px;cursor:pointer;display:grid;place-items:center;transition:opacity .2s}
 .rgal-btn.prev{left:14px}.rgal-btn.next{right:14px}
 .rgal-btn:disabled{opacity:0;pointer-events:none}
+/* 공간대여 C 센터 배치도 (2026-12-17) — booking.css .bk-map 과 같은 모양(그림은 space.html 에 그대로) */
+.sp-map{margin:48px auto 0;max-width:360px;text-align:center}
+.sp-map svg{display:block;width:100%;height:auto;overflow:visible}
+.sp-map figcaption{margin-top:12px;font-size:13px;color:var(--ink-3)}
+.sp-map .bg{fill:#F4F6F9}
+.sp-map .wall,.sp-map .room{fill:none;stroke:#CBD0D8;stroke-width:1.3;vector-effect:non-scaling-stroke}
+.sp-map .ent path{fill:var(--ink-2)}
+.sp-map .ent text{font:700 11px 'Pretendard',sans-serif;letter-spacing:.02em;fill:var(--ink-2)}
+.sp-map g rect{fill:#fff;stroke:#CBD0D8;stroke-width:1;vector-effect:non-scaling-stroke}
+.sp-map .pv rect{stroke-width:1.3}
+.sp-map .cafe rect,.sp-map .locker rect{stroke-dasharray:3 3}
+.sp-map g line{stroke:#D5D9E0;stroke-width:1;vector-effect:non-scaling-stroke}
+.sp-map text{font:600 12px 'Montserrat','Pretendard',sans-serif;letter-spacing:.08em;fill:var(--ink)}
+.sp-map .cafe text,.sp-map .locker text{font-size:11px;fill:var(--ink-3)}
+.sp-map .locker text{letter-spacing:.04em}
+@media (max-width:640px){.sp-map{margin-top:36px;max-width:300px}}
 .rgal.space-gal{margin:48px 0 0}   /* 공간대여 B 행사 사진 줄 (2026-12-17) — 아래 카드는 글만 */
 .uses.uses-text{margin-top:36px}.uses-text .use h3{margin-top:0}
 @media (max-width:640px){.rgal{margin:-24px 0 40px}.rgal.space-gal{margin:32px 0 0}.uses.uses-text{margin-top:28px}.rgal-track{gap:8px}.rgal-track img{height:300px;max-width:calc(100vw - 80px)}.rgal-btn{width:38px;height:38px;margin-top:-19px;font-size:26px}.rgal-btn.prev{left:8px}.rgal-btn.next{right:8px}}
