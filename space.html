@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261109c">
+<link rel="stylesheet" href="assets/style.css?v=20261217a">
 </head>
 <body data-page="space">
 
@@ -67,19 +67,35 @@
       <h2 class="h-kr">팀이 함께 움직이는 날,<br><span class="blue">센터 전체</span>를 무대로.</h2>
       <p class="lead">아래는 예시예요. 생각하고 계신 행사와 진행 방식을 편하게 말씀해 주시면 공간 구성을 함께 맞춰 드려요.</p>
     </div>
-    <div class="uses">
+    <!-- 센터 사진 (2026-12-17 — 카드마다 한 장씩이던 사진을 사진 줄 하나로: 코트 3면 · 라운지 · 프라이빗실 12장) — 옆으로 넘겨 보기, main.js [data-gallery] -->
+    <div class="rgal space-gal rv" data-gallery>
+      <div class="rgal-track" role="region" aria-label="센터 사진 — 옆으로 넘겨 보기" tabindex="0">
+        <img src="images/rental/rental-1.jpg" width="1499" height="1000" alt="큰 창으로 햇빛이 드는 코트 3면 전경" loading="lazy" decoding="async">
+        <img src="images/real/lounge-cafe.jpg" width="2000" height="1333" alt="무인카페가 있는 라운지" loading="lazy" decoding="async">
+        <img src="images/rental/rental-2.jpg" width="667" height="1000" alt="높은 창 아래 햇빛이 비치는 코트" loading="lazy" decoding="async">
+        <img src="images/rental/rental-3.jpg" width="667" height="1000" alt="층고가 높은 코트와 네트" loading="lazy" decoding="async">
+        <img src="images/rental/rental-4.jpg" width="667" height="1000" alt="흰 벽과 나무 벽 아래 네트가 걸린 코트" loading="lazy" decoding="async">
+        <img src="images/rental/rental-5.jpg" width="667" height="1000" alt="창으로 빛이 들어오는 코트 끝" loading="lazy" decoding="async">
+        <img src="images/rental/rental-6.jpg" width="667" height="1000" alt="나무 벽 앞 코트 라인" loading="lazy" decoding="async">
+        <img src="images/real/private-court-wide.jpg" width="1890" height="1259" alt="프라이빗 코트와 옆 휴식 공간" loading="lazy" decoding="async">
+        <img src="images/real/private-court-door.jpg" width="2000" height="1333" alt="출입문 쪽에서 본 프라이빗 코트" loading="lazy" decoding="async">
+        <img src="images/real/private-court-side.jpg" width="1824" height="1215" alt="옆에서 본 프라이빗 코트" loading="lazy" decoding="async">
+        <img src="images/real/private-ceiling.jpg" width="2000" height="1333" alt="천장 조명이 높은 프라이빗 코트" loading="lazy" decoding="async">
+        <img src="images/real/private-lounge.jpg" width="2000" height="1333" alt="프라이빗 코트 옆 테이블과 의자" loading="lazy" decoding="async">
+      </div>
+      <button type="button" class="rgal-btn prev" aria-label="이전 사진" disabled>‹</button>
+      <button type="button" class="rgal-btn next" aria-label="다음 사진">›</button>
+    </div>
+    <div class="uses uses-text">
       <div class="use rv">
-        <div class="photo"><img src="images/real/private-court-side.jpg" alt="THE SQUARE 배드민턴 코트"></div>
         <h3>기업 체육대회 · 사내 리그</h3>
         <p>배드민턴 코트를 한꺼번에 쓰는 사내 체육대회, 동호회 리그전과 정기 모임.</p>
       </div>
       <div class="use rv">
-        <div class="photo"><img src="images/real/lounge-cafe.jpg" alt="THE SQUARE 라운지"></div>
         <h3>워크숍 · 팀빌딩</h3>
         <p>코트에서 함께 땀 흘리고 라운지에서 쉬어 가는 팀 단위 프로그램.</p>
       </div>
       <div class="use rv">
-        <div class="photo"><img src="images/real/private-ceiling.jpg" alt="높은 층고의 실내 코트"></div>
         <h3>행사 · 촬영</h3>
         <p>탁 트인 층고의 코트를 배경으로 한 브랜드 행사, 화보 · 영상 촬영.</p>
       </div>

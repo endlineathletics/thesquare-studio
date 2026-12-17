@@ -319,7 +319,9 @@ section.tight{padding:90px 0}
 .rgal-btn{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border:0;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 2px 12px rgba(6,16,31,.18);color:var(--ink);font:400 30px/1 var(--sans);padding:0 0 4px;cursor:pointer;display:grid;place-items:center;transition:opacity .2s}
 .rgal-btn.prev{left:14px}.rgal-btn.next{right:14px}
 .rgal-btn:disabled{opacity:0;pointer-events:none}
-@media (max-width:640px){.rgal{margin:-24px 0 40px}.rgal-track{gap:8px}.rgal-track img{height:300px;max-width:calc(100vw - 80px)}.rgal-btn{width:38px;height:38px;margin-top:-19px;font-size:26px}.rgal-btn.prev{left:8px}.rgal-btn.next{right:8px}}
+.rgal.space-gal{margin:48px 0 0}   /* 공간대여 B 행사 사진 줄 (2026-12-17) — 아래 카드는 글만 */
+.uses.uses-text{margin-top:36px}.uses-text .use h3{margin-top:0}
+@media (max-width:640px){.rgal{margin:-24px 0 40px}.rgal.space-gal{margin:32px 0 0}.uses.uses-text{margin-top:28px}.rgal-track{gap:8px}.rgal-track img{height:300px;max-width:calc(100vw - 80px)}.rgal-btn{width:38px;height:38px;margin-top:-19px;font-size:26px}.rgal-btn.prev{left:8px}.rgal-btn.next{right:8px}}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chipbtn{border:1px solid var(--line);background:#fff;padding:8px 13px;font:600 13px var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
 .chipbtn i{width:10px;height:10px;display:inline-block}
