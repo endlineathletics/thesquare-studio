@@ -172,20 +172,20 @@
 
 /* ---------- 레슨 시간표 창 (2026-11-27) ----------
    badminton.html 레슨 시간표(table.lt)의 칸(.lt-b)을 누르면 그 타임 코치 사진·이력 + 반 설명 + [레슨 등록][원데이 신청] 창(#ltPop, style.css .lp-*).
-   반 설명·코치 이력은 여기 CL · CO 에 — 반 소개(badminton.html .lc)·강사진 소개와 같은 글이니 바꿀 땐 같이 고친다.
+   반 설명은 여기 CL 에(반 소개 badminton.html .lc 와 같은 글 — 바꿀 땐 같이). 코치 이력 CO 는 관리자 [홈페이지 소개]를 못 받았을 때만 쓰는 예비 글.
    사진 없는 코치는 이름 첫 글자 칸. */
 (function () {
   const tb = document.querySelector('table.lt'), bg = document.getElementById('ltPop');
   if (!tb || !bg) return;
   const pop = bg.querySelector('.lp');
   const CO = {
-    '김동욱': ['김동욱 헤드코치', 'kim-dongwook.jpg?v=4', ['국가대표 후보선수 출신', '前 YONEX 선수단', '前 국군체육부대(상무) 선수단']],
-    '김민지': ['김민지 코치', 'kim-minji.jpg?v=5', ['배드민턴 국가대표 (4년, 복식 전공)', '김천시청 배드민턴 선수 (2018~2025)', '2025 스코틀랜드 · 아일랜드 오픈 여자복식 1위']],
-    '이동찬': ['이동찬 코치', 'lee-dongchan.jpg?v=4', ['배드민턴 주니어 국가대표 출신', '한국체육대학교 체육학과 졸업', '전국소년체육대회 단체전 1위']],
-    '이동혁': ['이동혁 코치', 'lee-donghyeok.jpg?v=4', ['前 일본 Nagai Badminton Team 선수', '이천제일고등학교 졸업', '이천중학교 졸업']],
-    '김현규': ['김현규 코치', 'kim-hyungyu.jpg?v=5', ['前 광주은행 선수 (2020~2022)', '前 당진시청 선수 (2023)', '前 제주특별자치도청 선수 (2024)']],
-    '이동욱': ['이동욱 코치', 'lee-dongwook.jpg?v=1', ['前 피엠큐민턴 센터장', '前 랫민턴 파크프레온점 코치', '前 에이원민턴 하남미사점 코치']],
-    '김나영': ['김나영 코치', 'kim-nayoung.jpg?v=1', ['前 국가대표', '전문2급 지도자 자격증', '회장기 전국 실업배드민턴대회 개인단식 1위 (2023)']],
+    '김동욱': ['김동욱 헤드코치', 'images/coach/kim-dongwook.jpg?v=4', ['국가대표 후보선수 출신', '前 YONEX 선수단', '前 국군체육부대(상무) 선수단']],
+    '김민지': ['김민지 코치', 'images/coach/kim-minji.jpg?v=5', ['배드민턴 국가대표 (4년, 복식 전공)', '김천시청 배드민턴 선수 (2018~2025)', '2025 스코틀랜드 · 아일랜드 오픈 여자복식 1위']],
+    '이동찬': ['이동찬 코치', 'images/coach/lee-dongchan.jpg?v=4', ['배드민턴 주니어 국가대표 출신', '한국체육대학교 체육학과 졸업', '전국소년체육대회 단체전 1위']],
+    '이동혁': ['이동혁 코치', 'images/coach/lee-donghyeok.jpg?v=4', ['前 일본 Nagai Badminton Team 선수', '이천제일고등학교 졸업', '이천중학교 졸업']],
+    '김현규': ['김현규 코치', 'images/coach/kim-hyungyu.jpg?v=5', ['前 광주은행 선수 (2020~2022)', '前 당진시청 선수 (2023)', '前 제주특별자치도청 선수 (2024)']],
+    '이동욱': ['이동욱 코치', 'images/coach/lee-dongwook.jpg?v=1', ['前 피엠큐민턴 센터장', '前 랫민턴 파크프레온점 코치', '前 에이원민턴 하남미사점 코치']],
+    '김나영': ['김나영 코치', 'images/coach/kim-nayoung.jpg?v=1', ['前 국가대표', '전문2급 지도자 자격증', '회장기 전국 실업배드민턴대회 개인단식 1위 (2023)']],
     '권이구': ['권이구 코치', '', ['前 국가대표', '남자복식 세계랭킹 11위', '前 G스포츠클럽 코치']],
   };
   const W = '일주일에 하루라도 꾸준히 배우고 싶은 분들을 위한 수업입니다. 기본기와 실전 감각을 차근차근 쌓아갑니다.';
@@ -199,10 +199,11 @@
     pf: ['JUNIOR · PERFORMANCE', '주니어 퍼포먼스반', '정확한 기본기와 풋워크, 경기 상황별 기술을 집중적으로 훈련합니다. 기술 완성도와 실전 경기력을 높이고 싶은 주니어를 위한 수업입니다.', '<b>화 / 목 / 금</b> 중 하나 · 주 1회 (월 4회)', '15:00–18:00', '<b>월 20만원</b>'],
   };
   window.LT_CL = CL;      // 아래 '관리자 반 설정 따라가기'가 요일·시간·수강료 글을 바꿔 넣음
+  window.LT_CO = CO;      // 아래 '강사진 — 관리자 코치 소개 따라가기'가 사진·이력을 바꿔 넣음
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const coach = n => {
     const c = CO[n] || [n + ' 코치', '', []];
-    return `<div class="lp-c">${c[1] ? `<img src="images/coach/${c[1]}" alt="${esc(c[0])}">` : `<i class="ph" aria-hidden="true">${esc(n[0] || '')}</i>`}<b>${esc(c[0])}</b>${c[2].length ? `<ul>${c[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
+    return `<div class="lp-c">${c[1] ? `<img src="${esc(c[1])}" alt="${esc(c[0])}">` : `<i class="ph" aria-hidden="true">${esc(n[0] || '')}</i>`}<b>${esc(c[0])}</b>${c[2].length ? `<ul>${c[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
   };
   let last = null;
   function open(b) {
@@ -392,4 +393,41 @@
     return true;
   }
   fetch(api + '?action=bd_classes').then(r => r.json()).then(r => { if (r && r.ok && Array.isArray(r.classes)) draw(r.classes); }).catch(() => {});
+})();
+
+/* ---------- 강사진 — 관리자 코치 소개 따라가기 (2026-12-19 「코치 사진·이력·인스타를 관리자에서」) ----------
+   관리프로그램 코치 화면 [홈페이지 소개] → GET api?action=coaches (사용 중 + 홈페이지에 보이기, 순서대로) 로
+   badminton.html 강사진 카드(.ct-grid .coach)와 시간표 칸 창의 코치 이력(LT_CO)을 바꾼다. 카드 모양은 적혀 있던 것과 같음.
+   API 가 안 되거나 한 명도 없으면 페이지에 적힌 글 그대로. 바뀐 것이 없는 카드는 건드리지 않는다(사진 깜빡임 없게). */
+(function () {
+  const grid = document.querySelector('.ct-grid'), api = window.BOOKING && window.BOOKING.api;
+  if (!grid || !api || !window.fetch) return;
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const list = a => `<ul class="cv">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  const flat = h => h.replace(/>\s+</g, '><').trim();
+  function card(c) {
+    const kr = c.name + ' ' + c.title, sns = [];
+    if (c.insta) sns.push(link('https://www.instagram.com/' + encodeURIComponent(c.insta) + '/', 'Instagram @' + c.insta));
+    if (c.youtube) sns.push(link('https://www.youtube.com/@' + encodeURIComponent(c.youtube), 'YouTube ' + c.youtube));
+    const el = document.createElement('article');
+    el.className = 'coach rv in';
+    el.innerHTML = (c.img ? `<div class="photo"><img src="${esc(c.img)}" alt="${esc(kr)}"></div>` : '<div class="photo empty"></div>')
+      + `<div class="body">${c.en ? `<h3 class="en">${esc(c.en)}</h3>` : ''}<p class="kr">${esc(kr)}</p>${c.main.length ? list(c.main) : ''}`
+      + (c.more.length ? `<details><summary>이력 전체</summary>${list(c.more)}</details>` : '')
+      + (sns.length ? `<div class="sns">${sns.join('')}</div>` : '') + '</div>';
+    return el;
+  }
+  function draw(items) {
+    const old = [...grid.querySelectorAll('.coach')];
+    const next = items.map(c => { const el = card(c), h = flat(el.innerHTML); return old.find(o => flat(o.innerHTML) === h) || el; });
+    old.forEach(o => { if (!next.includes(o)) o.remove(); });
+    next.forEach((el, i) => { const at = grid.querySelectorAll('.coach')[i]; if (at !== el) grid.insertBefore(el, at || null); });
+    const co = window.LT_CO;
+    if (co) {
+      Object.keys(co).forEach(k => delete co[k]);
+      items.forEach(c => { co[c.name] = [c.name + ' ' + c.title, c.img, c.main]; });
+    }
+  }
+  fetch(api + '?action=coaches').then(r => r.json()).then(r => { if (r && r.ok && Array.isArray(r.coaches) && r.coaches.length) draw(r.coaches); }).catch(() => {});
 })();
